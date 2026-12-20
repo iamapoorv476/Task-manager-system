@@ -1,0 +1,22 @@
+# Render Blueprint — optional. You can also create the service through the dashboard.
+services:
+  - type: web
+    name: taskflow-api
+    env: node
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false        # paste your MongoDB Atlas connection string in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_ORIGIN
+        sync: false        # your Netlify URL, e.g. https://taskflow-capstone.netlify.app
