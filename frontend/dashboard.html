@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">TaskFlow</span>
+    </div>
+    <div class="topbar-right">
+      <span class="who" id="who">…</span>
+      <button class="btn btn-ghost" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Summary">
+      <article class="stat"><p class="stat-label">Total</p><p class="stat-value" id="stat-total">0</p></article>
+      <article class="stat"><p class="stat-label">Active</p><p class="stat-value" id="stat-active">0</p></article>
+      <article class="stat"><p class="stat-label">Completed</p><p class="stat-value" id="stat-completed">0</p></article>
+      <article class="stat stat-danger"><p class="stat-label">Overdue</p><p class="stat-value" id="stat-overdue">0</p></article>
+    </section>
+
+    <div class="layout">
+      <!-- SIDEBAR: categories -->
+      <aside class="sidebar">
+        <h2 class="side-title">Categories</h2>
+        <nav class="chips" id="category-chips" aria-label="Filter by category"></nav>
+
+        <h2 class="side-title">Priority</h2>
+        <nav class="chips" id="priority-chips" aria-label="Filter by priority"></nav>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="content">
+        <div class="toolbar">
+          <div class="search">
+            <input type="search" id="search-input" placeholder="Search title or description…" aria-label="Search tasks" />
+          </div>
+          <div class="segmented" id="status-filter" role="group" aria-label="Filter by status">
+            <button class="seg is-active" data-status="all">All</button>
+            <button class="seg" data-status="active">Active</button>
+            <button class="seg" data-status="completed">Done</button>
+          </div>
+          <select id="sort-select" class="select" aria-label="Sort tasks">
+            <option value="created">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="due">Due date</option>
+            <option value="priority">Priority</option>
+            <option value="title">Title A–Z</option>
+          </select>
+          <button class="btn btn-primary" id="new-task-btn">+ New task</button>
+        </div>
+
+        <div id="task-list" class="task-list" aria-live="polite">
+          <p class="loading">Loading your tasks…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TASK MODAL (create + edit share one form) -->
+  <div class="modal" id="task-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h2 id="modal-title">New task</h2>
+        <button class="icon-btn" data-close aria-label="Close">&times;</button>
+      </header>
+
+      <form id="task-form" class="form" novalidate>
+        <input type="hidden" name="id" />
+        <div id="form-alert" class="alert" hidden></div>
+
+        <label class="field">
+          <span>Title *</span>
+          <input type="text" name="title" maxlength="120" placeholder="What needs doing?" required />
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea name="description" rows="3" maxlength="1000" placeholder="Optional detail…"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <select name="category" class="select">
+              <option>Work</option><option>Personal</option><option>Study</option>
+              <option>Shopping</option><option>Health</option><option selected>Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select name="priority" class="select">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Due date</span>
+            <input type="date" name="dueDate" class="select" />
+          </label>
+        </div>
+
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Save task</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

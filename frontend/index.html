@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Sign in</title>
+  <meta name="description" content="TaskFlow — a multi-user task manager with JWT authentication." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-pitch">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">TaskFlow</span>
+      </div>
+      <h1>Everything you owe yourself, in one place.</h1>
+      <p>Sort work from study from life, see what's overdue before it bites, and tick things off. Your tasks are yours alone — every request is signed with your own token.</p>
+      <ul class="pitch-list">
+        <li>Categories &amp; due dates</li>
+        <li>Search, filter and sort</li>
+        <li>Private per-user data</li>
+      </ul>
+    </section>
+
+    <section class="auth-card" aria-live="polite">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form">Log in</button>
+        <button class="tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Sign up</button>
+      </div>
+
+      <div id="auth-alert" class="alert" hidden></div>
+
+      <!-- LOGIN -->
+      <form id="login-form" class="form" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p class="hint">Seeded demo account: <code>demo@taskflow.dev</code> / <code>demo1234</code></p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signup-form" class="form" novalidate hidden>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Ada Lovelace" required />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <p class="hint">By signing up you get your own private task list.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
